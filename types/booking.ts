@@ -1,10 +1,13 @@
-export type Booking = {
+export interface Booking {
   id: string;
-  userId: string;
   startTime: string;
   endTime: string;
-  createdAt?: string;
-};
+  createdAt: string;
+  userId: string;
+  user: {
+    username: string;
+  };
+}
 
 export type CreateBookingInput = {
   userId: string;

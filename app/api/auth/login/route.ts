@@ -8,27 +8,18 @@ export async function POST(req: Request) {
 
   const user = await prisma.user.findUnique({
     where: {
-      username: body.username
-    }
+      username: body.username,
+    },
   });
 
   if (!user) {
-    return Response.json(
-      { error: "Invalid credentials" },
-      { status: 401 }
-    );
+    return Response.json({ error: "Invalid credentials" }, { status: 401 });
   }
 
-  const valid = await bcrypt.compare(
-    body.password,
-    user.password
-  );
+  const valid = await bcrypt.compare(body.password, user.password);
 
   if (!valid) {
-    return Response.json(
-      { error: "Invalid credentials" },
-      { status: 401 }
-    );
+    return Response.json({ error: "Invalid credentials" }, { status: 401 });
   }
 
   const token = signToken(user.id);
@@ -40,10 +31,10 @@ export async function POST(req: Request) {
     secure: false,
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 24
+    maxAge: 60 * 60 * 24,
   });
 
   return Response.json({
-    success: true
+    success: true,
   });
 }

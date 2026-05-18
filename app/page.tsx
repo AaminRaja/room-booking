@@ -7,7 +7,6 @@ export default async function HomePage() {
   const token = cookieStore.get("token");
 
   if (token) {
-    console.log("loplop", token)
     redirect("/bookings");
   }
 

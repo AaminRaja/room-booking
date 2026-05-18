@@ -5,7 +5,6 @@ import { getUserId } from "@/lib/getUser";
 
 export async function DELETE(
  req:Request,
-//  {params}:{params:{id:string}}
     context: { params: Promise<{ id: string }> }
 ){
 
